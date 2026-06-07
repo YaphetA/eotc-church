@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf4ea;
+  --foreground: #1e1a16;
+  --church-gold: #ce9a43;
+  --church-green: #003219;
+  --church-green-dark: #00220f;
+  --border: oklch(87% 0.025 75);
+  --ring: #003219;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-church-gold: var(--church-gold);
+  --color-church-green: var(--church-green);
+  --color-border: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-ethiopic {
+  font-family: "Noto Serif Ethiopic", serif;
+}
+
+.btn-church {
+  background: var(--church-green);
+  color: #fbf4ea;
+  padding: 0.75rem 2rem;
+  border-radius: 0.375rem;
+  font-family: "Source Serif 4", serif;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn-church:hover {
+  background: var(--church-green-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 50, 25, 0.3);
+}
+
+.btn-gold {
+  background: var(--church-gold);
+  color: #160700;
+  padding: 0.75rem 2rem;
+  border-radius: 0.375rem;
+  font-family: "Source Serif 4", serif;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background: #ba8416;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(206, 154, 67, 0.4);
+}
+
+.parchment-card {
+  background: #fff;
+  border: 1px solid oklch(87% 0.025 75);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(30, 26, 22, 0.06);
+}
+
+.cross-divider {
+  color: var(--church-gold);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cross-divider::before,
+.cross-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ce9a43, transparent);
+}
+
+.gold-accent-line {
+  background: #ce9a43;
+  border-radius: 2px;
+  width: 3rem;
+  height: 3px;
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #ce9a43, #ebc892, #ce9a43) 0 0 / 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.nav-active {
+  color: var(--church-gold);
+  border-bottom: 2px solid var(--church-gold);
+}
+
+.church-input {
+  background: #fefbf8;
+  border: 1.5px solid oklch(87% 0.025 75);
+  border-radius: 0.375rem;
+  padding: 0.625rem 0.875rem;
+  font-family: "Source Serif 4", serif;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.church-input:focus {
+  border-color: var(--church-green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 50, 25, 0.1);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s forwards;
+}
+
+@keyframes shimmer {
+  from { background-position: -200%; }
+  to   { background-position: 200%; }
+}
